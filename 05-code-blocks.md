@@ -112,7 +112,16 @@ bundle install && bundle exec jekyll build
 
 ::::
 
-## 5. 四大底层高亮引擎能力对照小结
+## 5. Sphinx 统治级看家模块：`autodoc` + `napoleon` 源码反射与 `viewcode` 双向跳转
+
+纯 Markdown 文档最大的维护噩梦是“手抄函数签名与真实代码脱节”。Sphinx 凭借内置 **`sphinx.ext.autodoc` + `napoleon` + `viewcode`**，在构建期直接 `import benchmark_api` 反射提取 Python 3.12 `@dataclass` 字段、Type Hints 与 Google 风格 `Args` / `Returns` 注释，并在右侧自动生成 **`[源代码]`（`[source]`）** 双向锚点链接（点击即可跳转至自动高亮的 `_modules/benchmark_api/` 源码视图再一键跳回 API 卡片）：
+
+```{eval-rst}
+.. automodule:: benchmark_api
+   :members: RouteContext, resolve_route, gaussian_midpoint_error
+```
+
+## 6. 四大底层高亮引擎能力对照小结
 
 | 高亮引擎代表 | 典型采用框架 | 构建期零运行时 JS | 原生行号 / 行高亮 | 保留词法着色的 Diff |
 | :--- | :--- | :--- | :--- | :--- |

@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+import sys
+
 from sphinxcontrib.mermaid import mermaid as mermaid_node
+
+sys.path.insert(0, str(Path(__file__).parent.resolve()))
 
 # -- Project information -----------------------------------------------------
 project = "Sphinx 9.1 + MyST 基准实测子站"
@@ -14,9 +19,15 @@ language = "zh_CN"
 extensions = [
     "myst_parser",
     "sphinx_design",
+    "sphinx.ext.autodoc",
+    "sphinx.ext.napoleon",
+    "sphinx.ext.viewcode",
     "sphinx.ext.mathjax",
     "sphinxcontrib.mermaid",
 ]
+
+autodoc_member_order = "bysource"
+autodoc_typehints = "description"
 
 source_suffix = {
     ".md": "markdown",
